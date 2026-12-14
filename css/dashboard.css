@@ -75,6 +75,8 @@
   font-weight: 600;
   font-family: var(--font-mono);
 }
+.device-status.is-offline { color: var(--faint); }
+.device-status.is-offline .status-led { background: var(--faint); box-shadow: none; }
 .status-led {
   width: 7px;
   height: 7px;
@@ -82,6 +84,7 @@
   background: var(--neon);
   box-shadow: 0 0 8px rgba(110, 242, 193, 0.9);
 }
+.dashboard-devices { display: grid; gap: 1rem; }
 
 .metrics-grid {
   display: grid;

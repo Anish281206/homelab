@@ -1,3 +1,5 @@
+import CalBookingEmbed from "../_components/CalBookingEmbed";
+
 export default function BookPage() {
   return (
     <main id="main">
@@ -54,75 +56,10 @@ export default function BookPage() {
           <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg> No sales script</span>
         </div>
       </div>
-      <div className="form-card" data-reveal style={{"--reveal-delay": '.08s'}}>
-        <form data-lead-form data-success="bookingSuccess">
-          <h2>Reserve your session</h2>
-          <p>Demo preview only: this form does not send or store your request.</p>
-          <div className="form-grid">
-            <div className="field">
-              <label htmlFor="name">Your name</label>
-              <input id="name" name="name" type="text" placeholder="Alex Rivera" required autoComplete="name" />
-            </div>
-            <div className="field">
-              <label htmlFor="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="alex@example.com" required autoComplete="email" />
-            </div>
-            <div className="field">
-              <label htmlFor="device">Your device</label>
-              <select id="device" name="device" required>
-                <option value="" disabled>Choose one</option>
-                <option value="laptop">Old laptop</option>
-                <option value="desktop">Desktop tower</option>
-                <option value="mini">Mini PC / NUC</option>
-                <option value="mac">Intel Mac / Apple Silicon</option>
-                <option value="pi">Raspberry Pi</option>
-                <option value="unsure">Not sure yet</option>
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="goal">Main goal</label>
-              <select id="goal" name="goal" required>
-                <option value="" disabled>Choose one</option>
-                <option value="files">Private files &amp; photos</option>
-                <option value="media">Media streaming</option>
-                <option value="ai">Private AI assistant</option>
-                <option value="business">Small-business vault</option>
-                <option value="multiple">Several of these</option>
-                <option value="unsure">Help me decide</option>
-              </select>
-            </div>
-            <div className="field full">
-              <label htmlFor="time">Best time to talk</label>
-              <select id="time" name="time" required>
-                <option value="" disabled>Choose a window</option>
-                <option value="weekday-morning">Weekday morning</option>
-                <option value="weekday-afternoon">Weekday afternoon</option>
-                <option value="weekday-evening">Weekday evening</option>
-                <option value="weekend">Weekend</option>
-                <option value="flexible">I'm flexible</option>
-              </select>
-            </div>
-            <div className="field full">
-              <label htmlFor="notes">Anything we should know? <span style={{color: 'var(--faint)'}}>(optional)</span></label>
-              <textarea id="notes" name="notes" placeholder="e.g. 2019 Dell Inspiron, 12 GB RAM, 512 GB SSD. I mainly want to stop paying for iCloud and ChatGPT." defaultValue={""} />
-            </div>
-          </div>
-          <div className="submit-row">
-            <button className="btn btn-primary" type="submit">Preview form submission
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <p className="privacy-note">No information is sent from this demo form.</p>
-          </div>
-        </form>
-        <div className="form-success" id="bookingSuccess" hidden>
-          <div className="success-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </div>
-          <h2>Demo complete.</h2>
-          <p>No booking request was sent. Connect a booking service before using this page with customers.</p>
-          <p>Contact details need to be configured before launch.</p>
-          <a className="btn btn-primary mt-1" href="/">Return to Home-LAB</a>
-        </div>
+      <div className="form-card cal-booking-card" data-reveal style={{"--reveal-delay": '.08s'}}>
+        <h2>Reserve your session</h2>
+        <p>Choose an available time with a Home-LAB engineer.</p>
+        <CalBookingEmbed calLink={process.env.NEXT_PUBLIC_CAL_LINK} />
       </div>
     </div>
   </section>

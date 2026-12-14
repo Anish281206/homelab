@@ -23,7 +23,7 @@ export default function Footer() {
             <span>HOME<span className="brand-slash">/</span>LAB</span>
           </a>
           <p>Your data, your hardware, your rules. We turn idle computers into secure private clouds — built on open source, managed by engineers.</p>
-          <span className="status-line"><span className="status-dot" aria-hidden="true" />Booking preview · not connected</span>
+          <span className={`status-line${process.env.NEXT_PUBLIC_CAL_LINK ? "" : " is-unavailable"}`}><span className="status-dot" aria-hidden="true" />Booking calendar · {process.env.NEXT_PUBLIC_CAL_LINK ? "connected" : "not configured"}</span>
         </div>
         <div className="footer-col">
           <h3>Product</h3>

@@ -64,6 +64,21 @@
   font-family: var(--font-display);
 }
 .profile-trigger span { white-space: nowrap; }
+.profile-menu { position: relative; }
+.header-login-status { position: relative; }
+.header-auth-error {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, 85vw);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(255, 138, 138, 0.3);
+  border-radius: 10px;
+  background: #101016;
+  color: var(--red);
+  font-size: 0.78rem;
+  z-index: 110;
+}
 
 .profile-dropdown {
   position: absolute;
@@ -185,6 +200,7 @@ html { position: relative; }
   text-align: center;
 }
 .auth-card .brand { font-size: 1.1rem; margin-bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+.auth-card h1,
 .auth-card h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -193,6 +209,32 @@ html { position: relative; }
   letter-spacing: -0.02em;
 }
 .auth-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+.auth-form { display: grid; gap: 0.15rem; }
+.auth-method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0 0 1rem; }
+.auth-method {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-method.is-active { border-color: rgba(110, 242, 193, 0.4); color: var(--neon); background: rgba(110, 242, 193, 0.06); }
+.auth-message {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(110, 242, 193, 0.24);
+  border-radius: 10px;
+  background: rgba(110, 242, 193, 0.06);
+  color: var(--neon);
+  font-size: 0.82rem;
+}
+.auth-message.is-error { border-color: rgba(255, 138, 138, 0.3); background: rgba(255, 138, 138, 0.06); color: var(--red); }
+.auth-form .btn:disabled,
+.social-btn:disabled { opacity: 0.6; cursor: wait; }
+.auth-form .field input:disabled { opacity: 0.65; }
 
 .auth-tabs {
   display: flex;
@@ -309,4 +351,5 @@ html { position: relative; }
     justify-content: center;
     margin-top: 0.5rem;
   }
+  .profile-menu { display: none; }
 }

@@ -69,6 +69,8 @@
   font-size: 0.9rem;
   font-family: var(--font-mono);
 }
+.profile-action-message { color: var(--neon); font-size: 0.78rem; }
+.profile-action-message.is-error { color: var(--red); }
 
 .profile-pfp-actions {
   position: absolute;
@@ -109,6 +111,7 @@
 .profile-pfp-actions button:hover svg { color: currentColor; }
 .profile-pfp-actions .remove { color: var(--red); }
 .profile-pfp-actions .remove:hover { color: var(--red); background: rgba(255, 138, 138, 0.06); }
+.profile-pfp-actions button:disabled { opacity: 0.55; cursor: wait; }
 
 /* Hidden file input */
 #profilePfpFile { display: none; }

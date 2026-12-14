@@ -11,10 +11,10 @@ function replyFor(message) {
     return "Your device status lives on the Dashboard page. Let me know if it's showing offline or missing.";
   }
   if (text.includes("hello") || text.includes("hi")) {
-    return "Hello! I'm your Home-LAB support agent. Ask me about your plan, devices, or billing.";
+    return "Hello! I'm Home-LAB's automated assistant. Ask me about your plan, devices, or billing.";
   }
   if (text.includes("thank")) return "You're welcome! Anything else I can help with?";
-  return "I'm not sure about that. Try asking about your plan, device, or billing, or request a callback to speak with an engineer.";
+  return "I'm not sure about that. Try asking about your plan, devices, or billing. This automated assistant cannot access account diagnostics.";
 }
 
 function timeLabel() {
@@ -22,7 +22,7 @@ function timeLabel() {
 }
 
 export default function SupportChat() {
-  const [messages, setMessages] = useState([{ owner: "system", text: "Welcome to Home-LAB support. How can I help you today?", time: "Just now" }]);
+  const [messages, setMessages] = useState([{ owner: "system", text: "Welcome to the automated Home-LAB assistant. How can I help you today?", time: "Just now" }]);
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
   const bodyRef = useRef(null);
@@ -59,7 +59,7 @@ export default function SupportChat() {
         {typing && <div className="chat-typing" aria-label="Assistant is typing"><i /><i /><i /></div>}
       </div>
       <form className="chat-footer" onSubmit={sendMessage}>
-        <label className="sr-only" htmlFor="chatInput">Message to the demo support assistant</label>
+        <label className="sr-only" htmlFor="chatInput">Message to the Home-LAB support assistant</label>
         <input id="chatInput" type="text" placeholder="Type a message…" autoComplete="off" value={draft} onChange={(event) => setDraft(event.target.value)} />
         <button type="submit" disabled={!draft.trim() || typing}>Send</button>
       </form>

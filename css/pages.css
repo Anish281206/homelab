@@ -567,6 +567,17 @@
 .form-card .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1.2rem; }
 .form-card .submit-row .btn { flex: 1; min-width: 180px; }
 .form-card .privacy-note { color: var(--faint); font-size: 0.68rem; line-height: 1.5; }
+.cal-booking-card { min-width: 0; }
+.cal-booking { min-height: 620px; width: 100%; }
+.cal-booking-wrap { min-width: 0; }
+.booking-unavailable {
+  padding: 1.2rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.booking-unavailable h2 { margin-bottom: 0.5rem; }
+.booking-unavailable p { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
 .form-success { text-align: center; padding: 1.5rem 0.5rem; }
 .form-success[hidden] { display: none; }
 .success-icon {
