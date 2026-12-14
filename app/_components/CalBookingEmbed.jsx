@@ -58,13 +58,13 @@ export default function CalBookingEmbed({ calLink }) {
         config: { layout: "month_view" }
       });
       cal.ns[namespace]("ui", {
-        theme: "dark",
+        theme: "light",
         cssVarsPerTheme: {
-          dark: {
-            "cal-brand": "#6ef2c1",
-            "cal-bg": "#080b10",
-            "cal-bg-emphasis": "#10161e",
-            "cal-text": "#f0f3f6"
+          light: {
+            "cal-brand": "#007ba7",
+            "cal-bg": "#ffffff",
+            "cal-bg-emphasis": "#f7fafc",
+            "cal-text": "#17232e"
           }
         }
       });

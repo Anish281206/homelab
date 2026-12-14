@@ -130,7 +130,7 @@
   padding: 0.22rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: rgba(5, 7, 9, 0.55);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -141,7 +141,7 @@
   position: absolute;
   right: 12px;
   bottom: 8px;
-  color: rgba(255, 255, 255, 0.08);
+  color: rgba(23, 35, 46, 0.08);
   font-family: var(--font-display);
   font-size: 2.4rem;
   font-weight: 700;
@@ -225,7 +225,7 @@
   padding: 1.1rem;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(4, 7, 10, 0.45);
+  background: var(--bg-soft);
 }
 .quick-check label {
   display: block;
@@ -393,7 +393,7 @@
   border: 1px solid rgba(255, 196, 107, 0.18);
   border-radius: 5px;
   background: rgba(255, 196, 107, 0.05);
-  color: #e9c690;
+  color: #785413;
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.04em;
@@ -497,7 +497,7 @@
   cursor: pointer;
 }
 .calc-row:last-of-type { border-bottom: 0; }
-.calc-row .calc-name { flex: 1; color: #c9d4e2; font-size: 0.86rem; }
+.calc-row .calc-name { flex: 1; color: var(--text); font-size: 0.86rem; }
 .calc-row .calc-price {
   color: var(--faint);
   font-family: var(--font-mono);

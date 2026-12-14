@@ -37,7 +37,7 @@ export default function RazorpayCheckout({ plan, user, activeSubscription, sched
           name: user.fullName,
           email: user.email
         },
-        theme: { color: "#6ef2c1" },
+        theme: { color: "#007ba7" },
         handler: async (paymentResponse) => {
           try {
             const verifyResponse = await fetch("/api/payments/verify", {

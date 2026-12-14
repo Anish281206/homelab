@@ -50,8 +50,8 @@
   flex-shrink: 0;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: #0b1016;
-  color: var(--neon);
+  background: var(--button-soft);
+  color: var(--button);
 }
 .device-avatar svg { width: 24px; height: 24px; }
 .device-name {

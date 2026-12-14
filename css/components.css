@@ -51,7 +51,7 @@
   border: 1px solid rgba(110, 242, 193, 0.24);
   border-radius: 999px;
   background: rgba(110, 242, 193, 0.07);
-  color: #bdfbe3;
+  color: #286b50;
   font-size: 0.76rem;
   font-weight: 500;
 }
@@ -179,7 +179,7 @@
   display: grid;
   place-items: center;
   padding: 0.4rem 0 0.7rem;
-  color: #93a4b9;
+  color: #64748b;
 }
 .device-art svg { width: 100%; max-width: 220px; height: auto; }
 .screen-line { opacity: 0.85; }
@@ -194,11 +194,11 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border: 1px solid rgba(110, 242, 193, 0.4);
+  border: 1px solid rgba(0, 123, 167, 0.4);
   border-radius: 50%;
-  background: #08110f;
-  color: var(--neon);
-  box-shadow: 0 0 18px -2px rgba(110, 242, 193, 0.55);
+  background: var(--button);
+  color: #ffffff;
+  box-shadow: 0 0 18px -2px rgba(0, 123, 167, 0.4);
   transform: translateY(-50%);
 }
 .device-link svg { width: 12px; height: 12px; }
@@ -272,7 +272,7 @@
   padding: 0.24rem 0.42rem;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: rgba(5, 7, 9, 0.4);
+  background: var(--bg-soft);
   color: var(--muted);
   font-size: 0.57rem;
 }
@@ -341,7 +341,7 @@
   font-size: 0.58rem;
   transition: color 0.2s, border-color 0.2s;
 }
-.term-copy:hover { color: var(--neon); border-color: rgba(110, 242, 193, 0.4); }
+.term-copy:hover { color: #43b9e8; border-color: rgba(67, 185, 232, 0.5); }
 
 .term-tabs {
   display: flex;
@@ -360,18 +360,18 @@
   transition: color 0.2s, background 0.2s;
 }
 .term-tab:hover { color: var(--text); }
-.term-tab.is-active { background: rgba(255, 255, 255, 0.07); color: var(--text); }
+.term-tab.is-active { background: rgba(0, 123, 167, 0.22); color: #ffffff; }
 .term-run {
   margin-left: auto;
   padding: 0.3rem 0.55rem;
-  border: 1px solid rgba(110, 242, 193, 0.26);
+  border: 1px solid rgba(67, 185, 232, 0.4);
   border-radius: 5px;
-  background: rgba(110, 242, 193, 0.06);
-  color: var(--neon);
+  background: rgba(0, 123, 167, 0.24);
+  color: #8bdcff;
   font-family: var(--font-mono);
   font-size: 0.58rem;
 }
-.term-run:hover { background: rgba(110, 242, 193, 0.12); }
+.term-run:hover { background: rgba(0, 123, 167, 0.4); }
 
 .term-pane { max-height: 236px; padding: 11px 0 9px; overflow: auto; }
 .term-pane[hidden] { display: none; }
@@ -480,7 +480,7 @@
   text-align: left;
   text-transform: uppercase;
 }
-.compare-table thead th:nth-child(2) { color: #d3a5a5; }
+.compare-table thead th:nth-child(2) { color: #9c4545; }
 .compare-table thead th:nth-child(3) { color: var(--neon); }
 .compare-table thead th span {
   display: block;
@@ -496,7 +496,7 @@
   width: 24%;
   padding: 1.1rem 1.35rem;
   border-bottom: 1px solid var(--line);
-  color: #d4deea;
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 500;
   text-align: left;
@@ -513,8 +513,8 @@
 .compare-table tr:last-child td { border-bottom: 0; }
 .compare-table tbody tr:hover th,
 .compare-table tbody tr:hover td { background: rgba(255, 255, 255, 0.015); }
-.compare-table .col-bad { color: #b3a2a2; }
-.compare-table .col-good { color: #d7f5e9; }
+.compare-table .col-bad { color: #7d5050; }
+.compare-table .col-good { color: #385e4b; }
 .compare-table .col-good strong { color: var(--neon); font-weight: 600; }
 .compare-table .cell-tag {
   display: inline-flex;
@@ -526,7 +526,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.cell-tag.bad { color: #d18f8f; }
+.cell-tag.bad { color: #9c4545; }
 .cell-tag.good { color: var(--neon); }
 
 .compare-foot {
@@ -672,7 +672,7 @@
   padding: 0.75rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(4, 7, 10, 0.55);
+  background: var(--bg-soft);
 }
 .file-row {
   display: flex;
@@ -694,7 +694,7 @@
   color: var(--neon);
 }
 .file-ic svg { width: 10px; height: 10px; }
-.file-name { color: #bbc7d6; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-name { color: var(--text); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .file-size { color: var(--faint); font-family: var(--font-mono); font-size: 0.56rem; }
 .file-upload {
   height: 4px;
@@ -818,8 +818,8 @@
   padding: 0.34rem 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 5px;
-  background: rgba(4, 7, 10, 0.35);
-  color: #b6c2d1;
+  background: var(--surface-2);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.56rem;
 }
