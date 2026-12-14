@@ -1,0 +1,162 @@
+/* ============================================================
+   Home-LAB — Plans & subscription page
+   ============================================================ */
+
+.plans-head {
+  text-align: center;
+  margin-bottom: clamp(2rem, 6vw, 3rem);
+}
+.plans-head .eyebrow { display: block; margin-bottom: 0.5rem; }
+.plans-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  margin: 0 0 0.7rem;
+  letter-spacing: -0.02em;
+}
+.plans-head p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 2rem;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.tier-card:hover { border-color: rgba(255, 255, 255, 0.16); }
+.tier-card.is-current {
+  border-color: rgba(110, 242, 193, 0.35);
+  background: linear-gradient(165deg, rgba(110, 242, 193, 0.08), rgba(255, 255, 255, 0.012));
+  box-shadow: 0 0 0 1px rgba(110, 242, 193, 0.2);
+}
+
+.tier-card.current-marker {
+  position: relative;
+}
+.tier-card.current-marker::before {
+  content: "Current plan";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(110, 242, 193, 0.3);
+  border-radius: 999px;
+  background: rgba(110, 242, 193, 0.1);
+  color: var(--neon);
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.tier-header { padding: 1.2rem 1.4rem 0.8rem; }
+.tier-popular {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--faint);
+  font-size: 0.62rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.tier-card.is-current .tier-popular { border-color: rgba(110, 242, 193, 0.35); color: var(--neon); }
+.tier-card.is-current .tier-popular::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 6px var(--neon);
+}
+
+.tier-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+}
+.tier-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tier-price span { color: var(--muted); font-size: 1rem; font-weight: 500; }
+.tier-desc {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.tier-features {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 1.4rem 1.2rem;
+  flex: 1;
+}
+.tier-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.tier-feature svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--neon); }
+.tier-feature.is-off { color: #5c6a7d; }
+.tier-feature.is-off svg { color: #5c6a7d; }
+
+.tier-foot { padding: 1rem 1.4rem 1.4rem; border-top: 1px solid var(--line); }
+.tier-card.is-current .tier-foot { border-top-color: rgba(110, 242, 193, 0.2); }
+
+/* ---------- Default plan note ---------- */
+
+.default-plan-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--faint);
+  font-size: 0.78rem;
+  max-width: 42ch;
+  margin-inline: auto;
+}
+.default-plan-note svg { width: 14px; height: 14px; color: var(--amber); flex-shrink: 0; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .tier-grid { grid-template-columns: 1fr; }
+  .tier-card { min-height: auto; }
+}

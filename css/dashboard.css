@@ -1,0 +1,200 @@
+/* ============================================================
+   Home-LAB — Dashboard
+   ============================================================ */
+
+.dashboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.dashboard-head .eyebrow { display: block; margin-bottom: 0.25rem; }
+.dashboard-head .dashboard-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.dashboard-head .dashboard-sub {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Device summary card ---------- */
+
+.device-summary {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.device-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.device-avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b1016;
+  color: var(--neon);
+}
+.device-avatar svg { width: 24px; height: 24px; }
+.device-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.device-meta {
+  color: var(--faint);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+.device-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--neon);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px rgba(110, 242, 193, 0.9);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.metric {
+  border-right: 1px solid var(--line);
+}
+.metric:last-child { border-right: 0; }
+.metric-label {
+  display: block;
+  color: var(--faint);
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.metric-unit {
+  color: var(--faint);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+}
+
+/* Storage bar */
+.storage-bar {
+  margin-top: 0.35rem;
+}
+.storage-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.storage-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--neon), var(--cyan));
+  transition: width 0.8s var(--ease);
+  box-shadow: 0 0 14px -4px rgba(110, 242, 193, 0.6);
+}
+.storage-numbers {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+}
+
+.device-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.2rem 1.6rem 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Empty state ---------- */
+
+.empty-dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(4rem, 10vh, 7rem) 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+}
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+.empty-icon svg { width: 30px; height: 30px; }
+.empty-dashboard h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+.empty-dashboard p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 42ch;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .dashboard-head { flex-direction: column; align-items: flex-start; }
+  .dashboard-head .btn { width: 100%; }
+  .device-header { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+  .device-status { margin-left: 0; }
+  .metrics-grid { grid-template-columns: 1fr; gap: 1.2rem; border-top: 0; }
+  .metric { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 0.8rem; }
+  .metric:last-child { border-bottom: 0; }
+  .device-actions { flex-direction: column; }
+  .device-actions .btn { width: 100%; }
+}
