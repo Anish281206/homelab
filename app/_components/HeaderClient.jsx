@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "../../lib/supabase/browser";
 
@@ -109,13 +110,13 @@ export default function HeaderClient({ initialUser }) {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container header-inner">
         <a className="brand" href="/" aria-label="Home-LAB home">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1v-8.8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-              <circle cx="12" cy="10.8" r="1.6" fill="currentColor" />
-            </svg>
-          </span>
-          <span>HOME<span className="brand-slash">/</span>LAB</span>
+          <Image
+            src="/assets/homelab-navbar-logo.png"
+            width={690}
+            height={200}
+            alt=""
+            style={{ width: 170, height: "auto", display: "block" }}
+          />
         </a>
         <nav className="nav" aria-label="Main navigation">
           {currentUser && <a href="/dashboard">Dashboard</a>}
