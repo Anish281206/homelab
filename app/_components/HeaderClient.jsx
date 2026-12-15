@@ -118,6 +118,7 @@ export default function HeaderClient({ initialUser }) {
           <span>HOME<span className="brand-slash">/</span>LAB</span>
         </a>
         <nav className="nav" aria-label="Main navigation">
+          {currentUser && <a href="/dashboard">Dashboard</a>}
           {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
         </nav>
         <div className="header-actions">
@@ -135,6 +136,7 @@ export default function HeaderClient({ initialUser }) {
                 <span>Account</span>
               </button>
               <div className={`profile-dropdown${profileOpen ? " is-open" : ""}`} role="menu">
+                <a href="/dashboard" role="menuitem" onClick={() => setProfileOpen(false)}>Dashboard</a>
                 <a href="/profile" role="menuitem" onClick={() => setProfileOpen(false)}>View Profile</a>
                 <a href="/plans" role="menuitem" onClick={() => setProfileOpen(false)}>Upgrade Plan</a>
                 <a href="/support" role="menuitem" onClick={() => setProfileOpen(false)}>Customer Care</a>
